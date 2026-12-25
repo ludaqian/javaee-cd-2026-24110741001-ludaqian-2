@@ -49,3 +49,19 @@
 - 整单核销比混合分批核销更易保证订单、明细、核销记录三者状态一致。
 - JSP 静态包含与标签库声明位置容易引发编译错误，统一在宿主页面声明可避免作用域冲突。
 - 提交前应通过 `.gitignore` 排除 `target/`、IDE 配置等产物，保持仓库可直接构建。
+
+## 六、历史评阅意见复核与闭环（2026-12-25，工具：豆包）
+
+针对教学平台第 1 次作业的两条评阅意见，对最终版 `scenic-ticket` 逐项复核并补强：
+
+| 历史意见要点 | 最终版情况 / 本次处理 |
+| --- | --- |
+| 缺 README 运行细节、测试账号、功能清单 | README 已含环境要求、建库、改配置、打包部署、测试账号、功能与并发说明；本次补充常见问题 FAQ（连接失败、中文乱码、JDK 版本、404/样式、Tomcat 版本、账号、重置数据） |
+| pom 缺依赖、JDK 版本过高 | `pom.xml` 含 servlet/jsp/jstl/mysql 驱动/junit，编译目标为 Java 8；本次用 JBR 21 + Maven 3.8.9 执行 `clean package` 验证 BUILD SUCCESS（61 个源文件，产出 `scenic-ticket.war`） |
+| 残留 IDE 生成的 `Main.java`、包名不规范 | 已删除 `org.example` 骨架，业务代码统一为 `com.lab.scenic`（controller/service/dao/model/filter/util） |
+| 前端相对路径、未闭合标签、favicon 404 | JSP 统一使用 `${pageContext.request.contextPath}` 绝对上下文路径；公共头部补充内联 SVG favicon |
+| 缺架构说明、配置样例、`.gitignore`、标准 Maven 结构 | 已有 `docs/架构与数据库文档.md`、`.gitignore`、`src/main/{java,resources,webapp}` 标准结构；本次新增 `db.properties.example` 配置模板 |
+| 核心业务未实现 | 已实现门票/预约/取消回库/整单核销/导览/公告/后台管理，并发扣库存采用行锁 + 条件原子更新 |
+| 仓库与附件 | 课程设计报告、答辩 PPT 置于仓库根目录；主规范仓库同步为最终代码，实验 1–8 报告归档至 `实验报告/` 目录，历史提交保留在 Git 记录中 |
+
+以上改动均由本人确认源码与构建结果后提交，并在教学平台对课程设计作业重新触发「版本更新提醒」。
