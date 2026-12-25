@@ -109,5 +109,28 @@ scenic-ticket/
 - [项目交付说明](docs/项目交付说明.md)
 - [AI 辅助开发记录](AI_LOG.md)
 - [数据库脚本](sql/init.sql)
-- [课程设计报告](../景区门票预约与导览系统-课程设计报告.docx)
-- [答辩 PPT](../景区门票预约与导览系统答辩.pptx)
+- [课程设计报告](景区门票预约与导览系统-课程设计报告.docx)
+- [答辩 PPT](景区门票预约与导览系统答辩.pptx)
+
+## 常见问题（FAQ）
+
+1. **启动报数据库连接失败 / `Access denied for user 'root'`**
+   先确认 MySQL 8 已启动，并已执行 `sql/init.sql`；再检查 `src/main/resources/db.properties` 中的 `db.username`、`db.password`、`db.url`（端口、库名、时区 `serverTimezone=Asia/Shanghai`）是否与本机一致。可从 `db.properties.example` 复制一份再修改。
+
+2. **执行 init.sql 后中文乱码**
+   脚本使用 `utf8mb4`。用命令行导入时指定字符集：`mysql -u root -p --default-character-set=utf8mb4 < sql/init.sql`；图形客户端请确认连接编码为 `utf8mb4`。
+
+3. **JDK 版本说明 / 编译报 source 版本警告**
+   `pom.xml` 的编译目标为 Java 8（`maven.compiler.source/target=1.8`），在 JDK 8～21 上均可编译；使用较高版本 JDK（如 JDK 24）时可能提示 source 8 已过时的警告，不影响打包运行。若需消除警告，可在 IDEA 中将 Project SDK 与 Maven Runner JRE 设为 JDK 8/11/17。
+
+4. **访问 404 或样式丢失**
+   应用上下文必须与链接一致，打包名为 `scenic-ticket.war`，正确地址是 `http://localhost:8080/scenic-ticket/`。页面静态资源均通过 `${pageContext.request.contextPath}` 引用，请勿把上下文改成 `/` 后又用固定相对路径。
+
+5. **Tomcat 版本要求**
+   使用 Tomcat 9（Servlet 4.0 / JSP 2.3）。Tomcat 10+ 的包名由 `javax.*` 改为 `jakarta.*`，与本项目不兼容，请勿直接使用。
+
+6. **测试账号无法登录**
+   确认 `init.sql` 已完整执行，账号为 `admin`、`staff`、`staff2`、`tourist`、`tourist2`，密码统一为 `123456`（数据库仅存加盐哈希）。
+
+7. **如何重新初始化演示数据**
+   重新执行 `sql/init.sql` 即可：脚本会先 `DROP` 再建表并写入初始数据，注意这会清空原有业务数据。
